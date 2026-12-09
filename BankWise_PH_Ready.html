@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12394f">
+<title>BankWise PH – Learning Application</title>
+<style>
+:root{--navy:#142b4a;--teal:#287f83;--accent:#367f86;--bg:#f2f5fb;--card:#fff;--text:#1d2d43;--muted:#66758a;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 8%,#e4f2f3 0,transparent 30%),radial-gradient(circle at 92% 22%,#e9e8fb 0,transparent 28%),linear-gradient(145deg,#f5f8fc,#edf3f8);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(130deg,#172f50 0%,#246c78 58%,#4b8e91 100%);color:#fff;padding:30px 18px 34px;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 75px rgba(255,255,255,.035);pointer-events:none}
+.wrap{max-width:900px;margin:auto;padding:0 16px}
+.brand{font-weight:800;font-size:22px;letter-spacing:.2px}.tag{font-size:12px;opacity:.85}
+.hero{padding:22px 0 10px}.hero h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:8px 0}.hero p{max-width:650px;opacity:.92}
+button{font:inherit;cursor:pointer;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,background-color .24s ease,color .24s ease,border-color .24s ease,opacity .24s ease}
+button:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 12px 26px rgba(27,54,82,.16)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #f0b84b;outline-offset:3px}
+.cta,.primary{background:linear-gradient(135deg,#237d80,#17616e);color:white;padding:15px 23px;border-radius:14px;font-weight:800;min-height:50px;box-shadow:0 7px 18px rgba(23,110,112,.22)}
+.cta{background:white;color:#174a55;margin-top:8px}
+.cta:hover{background:#f0fbfa}.primary:hover{background:#12585a}
+main{padding:26px 0 105px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card,.tile{background:rgba(255,255,255,.94);border:1px solid rgba(211,222,235,.95);border-radius:19px;padding:19px;box-shadow:0 7px 22px rgba(34,58,85,.055)}.tile{text-align:left;width:100%;color:var(--text);min-height:116px;padding:20px;border-radius:18px}.tile:hover{border-color:var(--accent)}
+h2{font-size:23px;margin:0 0 5px}h3{font-size:17px;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:13px}.section{margin:22px 0}.hidden{display:none!important}
+.page-enter{animation:pageIn .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.992);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.quiz-promo{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(120deg,#e8f5f3,#f4f8fb);border:1px solid #cfe4e1;border-radius:16px;padding:18px;margin:18px 0}
+.quiz-promo h3{font-size:19px;margin:0 0 4px}
+.quiz-launch{background:#176e70;color:#fff;padding:14px 20px;border-radius:12px;font-weight:800;font-size:16px;white-space:nowrap;min-height:50px;box-shadow:0 5px 14px rgba(23,110,112,.22)}
+.quiz-launch:hover{background:#12585a}
+@media(max-width:520px){.quiz-promo{align-items:stretch;flex-direction:column}.quiz-launch{width:100%;font-size:17px;padding:15px}}
+.answer{min-height:48px;font-size:15px}
+.answer:disabled{cursor:default}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:180px;padding:11px 4px;color:var(--muted);background:white;font-size:13px;min-height:68px;font-weight:700}nav button.active{color:var(--accent);font-weight:800;background:#f0f8f7}nav button:hover{background:#f5faf9;box-shadow:none;transform:translateY(-2px)}
+.icon{font-size:26px}.module-head{display:flex;gap:12px;align-items:center}.module-head .icon{font-size:32px}
+.lessonpart{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.pill{display:inline-block;background:#e9f3f2;color:#176e70;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.progress{height:8px;background:#e5ecee;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.answer{display:block;width:100%;text-align:left;padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:#fff;margin:10px 0;color:var(--text);min-height:54px}.answer.correct{border:2px solid #21847d;background:#edf7f5;animation:answerPop .22s ease}.answer.wrong{border:2px solid #c47c48;background:#fff7ef;animation:answerPop .22s ease}@keyframes answerPop{50%{transform:scale(1.01)}}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:5px 0 12px;font:inherit}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}
+.formula-card{margin-bottom:17px}.formula-display{background:linear-gradient(120deg,#edf6f6,#f0f2fb);border:1px solid #d7e7e8;border-radius:14px;padding:16px;margin:12px 0;text-align:center;color:#205e68}.formula-display b{display:block;font-size:17px;line-height:1.45}.formula-display small{display:block;color:#687b8d;font-size:12px;margin-top:5px}.action-btn{font-size:16px;padding:15px 24px;min-height:54px}.lessonpart{padding-top:16px;margin-top:16px}.tile:focus-visible,button:focus-visible{outline:3px solid #e5b95b;outline-offset:3px}@media(min-width:650px){header{padding:30px 18px}.hero{padding:28px 0 14px}}
+
+button{border:1px solid transparent;min-height:48px;touch-action:manipulation}button:hover{transform:none}button:active{transform:none;filter:brightness(.94)}input{min-height:52px;font-size:16px}nav{padding-bottom:env(safe-area-inset-bottom)}nav button{min-width:0;font-size:12px}main{padding-bottom:120px}.formula-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.formula-choice{background:white;border:1px solid #b9cbd7;border-radius:12px;text-align:left;padding:12px;color:var(--navy);min-height:76px;font-weight:700}.formula-choice span{display:block;font-size:12px;font-weight:400}.formula-choice[aria-pressed=true]{background:#17616e;color:white;border-color:#17616e}.calc-actions{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.calc-actions button{border-radius:12px;padding:12px 8px;font-weight:700}.calc-actions button:not(.primary){background:#edf5f5;color:#174a55;border:1px solid #b9cbd7}#formulaResult:not(:empty){background:#edf6f6;border-radius:14px;padding:16px;margin-top:16px;overflow-wrap:anywhere}#formulaResult strong{display:block;font-size:30px;color:#17616e}#formulaInputs label{display:block;font-weight:700}#formulaInputs input{margin-bottom:16px}.formula-display{overflow-wrap:anywhere}@media(max-width:420px){.formula-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-actions{grid-template-columns:1fr 1fr}.calc-actions .primary{grid-column:1/-1}.wrap{padding:0 12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#formulaResult:not(:empty){background:#e6f5ef;border:2px solid #237d80;color:#142b4a;padding:20px;margin:16px 0 24px;scroll-margin-bottom:100px}#formulaResult strong{font-size:clamp(28px,7vw,44px);line-height:1.3;color:#12585a}main{padding-bottom:150px}</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand">🏦 BankWise PH</div><div class="tag">A Banking and Financial Literacy Application</div>
+ <div class="hero"><span class="tag">LEARN • EXPLORE • REVIEW</span><h1>Make financial concepts easier to understand.</h1>
+ <p>Explore banking, non-performing loans, financial performance, and investor confidence through simple lessons, activities, and examples.</p>
+ <button class="cta" onclick="showPage('lessons')">Start learning →</button></div>
+</div></header>
+<main class="wrap">
+<section id="home">
+ <div class="grid">
+  <button class="tile" onclick="showPage('lessons')"><div class="icon">📚</div><h3>8 Learning Modules</h3><div class="small muted">Understand key concepts</div></button>
+  <button class="card tile" onclick="showPage('quiz')" style="text-align:left;border:1px solid var(--line)"><div class="icon">📝</div><h3>Knowledge Quiz</h3><div class="small muted">Check what you learned · 10 questions</div><span class="pill" style="margin-top:10px">Take the quiz →</span></button>
+  <button class="tile" onclick="showPage('formulas')"><div class="icon">🧮</div><h3>Formula Explorer</h3><div class="small muted">Try sample calculations</div></button>
+  <button class="tile" onclick="showPage('glossary')"><div class="icon">📖</div><h3>Financial Glossary</h3><div class="small muted">Review important terms</div></button>
+ </div>
+ <div class="quiz-promo">
+  <div><span class="pill">TEST YOUR KNOWLEDGE</span><h3 style="margin-top:8px">Ready for a quick review?</h3><div class="small muted">Take the 10-question quiz and check what you have learned.</div></div>
+  <button class="quiz-launch" onclick="showPage('quiz')">Start Quiz →</button>
+ </div>
+ <div class="section card"><h3>Your learning progress</h3><div class="small muted" id="progressText">0 / 8 modules completed</div><div class="progress" style="margin-top:10px"><span id="progressBar"></span></div></div>
+ <div class="section"><h2>About BankWise PH</h2><p class="muted">BankWise PH is an educational resource designed to introduce basic banking and financial concepts. It is intended for students and general learners who want to understand asset quality, financial indicators, and market valuation.</p></div>
+ <div class="section"><h2>Start with a topic</h2><div class="grid" id="featured"></div></div>
+</section>
+<section id="lessons" class="hidden">
+ <h2>Learning Modules</h2><p class="muted">Choose a module to read its lessons.</p><div id="moduleList" class="section"></div>
+</section>
+<section id="detail" class="hidden">
+ <button onclick="showPage('lessons')" class="small muted">← All modules</button><div id="detailBody" class="card section"></div>
+ <button class="primary" id="completeBtn" onclick="markComplete()">Mark module as completed ✓</button>
+ <button class="tile" style="margin-top:10px" onclick="nextModule()">Continue to next module →</button>
+</section>
+<section id="quiz" class="hidden">
+ <h2>Knowledge Quiz</h2><p class="muted">Answer each question and review the explanation.</p>
+ <div class="card section"><div class="small muted" id="qCount">Question 1 of 10</div><div class="progress" style="margin:10px 0"><span id="qBar"></span></div><h3 id="question"></h3><div id="answers"></div><p id="explanation" class="small"></p><button class="primary" id="nextQ" disabled onclick="nextQuestion()">Next question</button></div>
+ <button class="tile" onclick="resetQuiz()">↻ Restart quiz</button>
+</section>
+<section id="formulas" class="hidden">
+<h2>Formula Explorer</h2><p class="muted">Choose an indicator, enter your values, and calculate.</p>
+<div id="formulaChoices" class="formula-choices" role="group" aria-label="Choose a formula"></div>
+<div class="card section" id="calculator"><div id="formulaBody"></div><form id="calcForm" novalidate><div id="formulaInputs"></div><div class="calc-actions"><button class="primary" type="button" onclick="computeFormula()">Calculate</button><button type="button" onclick="loadExample()">Try example</button><button type="button" onclick="clearFormula()">Clear</button></div></form><div id="formulaResult" role="status" aria-live="polite"></div></div>
+</section>
+<section id="glossary" class="hidden">
+ <h2>Financial Glossary</h2><p class="muted">Search important words used in banking and finance.</p><input id="glossSearch" placeholder="Search a term..." oninput="renderGlossary(this.value)"><div id="terms" class="section"></div>
+</section>
+<footer>BankWise PH · Educational prototype · General information only</footer>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button>
+ <button data-page="lessons" onclick="showPage('lessons')">📚<br>Lessons</button>
+ <button data-page="quiz" onclick="showPage('quiz')">✎<br>Quiz</button>
+ <button data-page="formulas" onclick="showPage('formulas')">🧮<br>Formulas</button>
+ <button data-page="glossary" onclick="showPage('glossary')">📖<br>Glossary</button>
+</nav>
+<script>
+const modules=[
+{title:"Introduction to Banking",icon:"🏛️",desc:"Banking basics",parts:[
+["What is a bank?","A bank is a financial institution that accepts deposits, provides loans, and offers other financial services. Banks connect people and businesses that have available funds with those that need financing."],
+["How do banks earn income?","Banks may earn income from interest on loans and investments, as well as fees for certain services. They also incur expenses, including interest paid on deposits, operating costs, and credit-loss provisions."],
+["Why are banks important?","Banks support saving, borrowing, payments, business activity, and the movement of money throughout the economy."],
+["Types of banks","The Philippine banking system includes different types of banks, such as universal and commercial banks, thrift banks, and rural and cooperative banks. Their permitted activities depend on their licenses and regulations."]]},
+{title:"Understanding Non-Performing Loans",icon:"📉",desc:"Loans and credit risk",parts:[
+["What is a loan?","A loan is money provided by a lender to a borrower under an agreement that sets out repayment terms, including the amount, schedule, and applicable interest."],
+["What are Non-Performing Loans?","Non-Performing Loans (NPLs) are loans classified as non-performing under applicable regulatory or accounting criteria because the borrower has not met required repayment obligations."],
+["Why can loans become non-performing?","Possible reasons include reduced borrower income, business difficulties, unemployment, unexpected expenses, and broader economic challenges."],
+["Why do NPLs matter to banks?","NPLs can affect interest income, asset quality, provisioning requirements, profitability, and a bank’s capacity to provide additional loans."],
+["What is credit risk?","Credit risk is the possibility that a borrower or counterparty will fail to meet agreed financial obligations. NPLs are one indicator related to credit risk."]]},
+{title:"Understanding NPL Ratios",icon:"🧮",desc:"Gross NPL, Net NPL, and coverage",parts:[
+["Gross NPL Ratio","The gross NPL ratio compares gross non-performing loans with the gross loan portfolio. It helps describe the proportion of loans classified as non-performing."],
+["Net NPL Ratio","The net NPL ratio considers non-performing loans after applicable provisions or allowances, based on the definition being used."],
+["NPL Coverage Ratio","The NPL coverage ratio compares eligible allowances or provisions for credit losses with non-performing loans. It indicates the extent to which recognized provisions cover NPL exposure."],
+["Why are there different NPL measures?","Each measure highlights a different aspect of loan quality. Gross NPL focuses on the level of problem loans, net NPL considers applicable provisions, and coverage focuses on the protection provided by allowances."],
+["Interpreting ratios responsibly","Ratios should be read with their definitions, reporting periods, accounting basis, and regulatory context. A single ratio cannot fully describe a bank’s condition."]]},
+{title:"Understanding Investor Confidence",icon:"🤝",desc:"Trust and market perception",parts:[
+["What is investor confidence?","Investor confidence refers to the level of trust investors have in a company’s financial condition, performance, governance, and future prospects."],
+["Why is investor confidence important?","Investor confidence can influence how investors evaluate a company and whether they are willing to buy, hold, or sell its shares."],
+["What influences investor confidence?","Possible influences include profitability, asset quality, capital strength, transparency, governance, economic conditions, and market sentiment."],
+["NPLs and investor perception","Investors may consider NPL levels when assessing a bank’s asset quality and credit risk. However, the relationship between NPLs and market valuation can be influenced by several other factors."]]},
+{title:"Investment Valuation Ratios",icon:"📊",desc:"P/E and P/B ratios",parts:[
+["Price-to-Earnings Ratio (P/E)","The P/E ratio is generally calculated by dividing market price per share by earnings per share. It compares a share’s market price with the earnings attributed to each share."],
+["Price-to-Book Ratio (P/B)","The P/B ratio is generally calculated by dividing market price per share by book value per share. It compares market valuation with the accounting value attributable to each share."],
+["How can P/E and P/B be interpreted?","These ratios are commonly used in market analysis. Their interpretation depends on factors such as profitability, growth expectations, risk, accounting information, and industry conditions."],
+["Important limitations","A high or low ratio does not automatically mean a share is good or bad. Negative earnings, unusual market conditions, and differences between companies can affect interpretation."]]},
+{title:"Financial Performance Indicators",icon:"📈",desc:"ROE, CAR, and leverage",parts:[
+["Return on Equity (ROE)","ROE measures profitability in relation to shareholders’ equity. In this study’s computation, net income is divided by total equity."],
+["Capital Adequacy Ratio (CAR)","CAR measures a bank’s regulatory capital in relation to its risk-weighted assets. It is used to assess the capital available to support risks under the applicable regulatory framework."],
+["Leverage","Leverage describes the use of debt or liabilities in relation to equity or assets. This study uses total debt divided by total equity."],
+["How do these indicators relate to banks?","ROE provides a profitability perspective, CAR focuses on capital strength, and leverage describes the relationship between financing sources. Together, they offer different views of financial condition."]]},
+{title:"Bank Age and Financial Stability",icon:"🛡️",desc:"Institutional experience and stability",parts:[
+["What is bank age?","Bank age refers to the length of time a banking institution has existed, usually measured from its establishment or another clearly defined starting point."],
+["Why might bank age matter?","A bank’s years of operation may provide context about its history and experience. However, age alone does not establish that a bank is financially strong or weak."],
+["What is financial stability?","Financial stability refers to the ability of the financial system and its institutions to continue performing important functions while managing risks and absorbing disruptions."],
+["The role of risk management","Credit assessment, loan monitoring, capital planning, internal controls, and responsible governance are among the practices that support sound banking operations."]]},
+{title:"Putting the Concepts Together",icon:"💡",desc:"Review and apply what you learned",parts:[
+["Connecting asset quality and valuation","NPL ratios describe aspects of loan quality. P/E and P/B are market valuation measures. ROE, CAR, leverage, and bank age provide additional information about a bank’s financial or institutional context."],
+["Why context matters","Investors and learners should consider financial statements, regulatory disclosures, market conditions, and qualitative information rather than relying on a single ratio."],
+["A simple learning example","Imagine a bank reporting a higher NPL ratio. A learner might ask whether its provisions are sufficient, how its capital and profitability look, and how its valuation compares with relevant context. This is a way to ask informed questions, not a prediction of share prices."],
+["Final reminder","Financial ratios are tools for understanding information. They do not guarantee future performance and should not be treated as personal investment recommendations."]]}
+];
+const glossary=[
+["Allowance for credit losses","An amount recognized to reflect estimated credit losses on financial assets."],
+["Asset quality","A description of the condition and collectability of a bank’s assets, particularly its loans."],
+["Bank age","The length of time a banking institution has existed, measured using a defined starting date."],
+["Capital Adequacy Ratio (CAR)","A regulatory measure comparing eligible capital with risk-weighted assets."],
+["Credit risk","The possibility that a borrower or counterparty will not meet financial obligations."],
+["Earnings per share (EPS)","A measure of earnings attributable to each ordinary share."],
+["Gross NPL","The amount of loans classified as non-performing before applicable deductions."],
+["Gross NPL Ratio","A ratio comparing gross non-performing loans with the gross loan portfolio."],
+["Investor confidence","The level of trust investors place in a company’s financial condition and prospects."],
+["Leverage","The use of debt or liabilities in relation to equity or assets."],
+["Net NPL Ratio","A measure of non-performing loans after applicable provisions, using the relevant defined calculation."],
+["Non-Performing Loan (NPL)","A loan classified as non-performing under applicable criteria."],
+["NPL Coverage Ratio","A measure comparing eligible provisions or allowances with non-performing loans."],
+["Price-to-Book (P/B)","A valuation ratio comparing market price per share with book value per share."],
+["Price-to-Earnings (P/E)","A valuation ratio comparing market price per share with earnings per share."],
+["Return on Equity (ROE)","A profitability measure relating net income to shareholders’ equity."],
+["Risk-weighted assets","Assets and exposures adjusted according to regulatory risk weights for capital assessment."],
+["Total loan portfolio","The relevant total amount of loans used as the denominator in a specified loan portfolio measure."]
+];
+const questions=[
+["What is the main function of a bank?",["Accept deposits and provide financial services","Set the price of all goods","Guarantee every investment"],0,"Banks accept deposits, provide loans, and offer other financial services."],
+["What does NPL stand for?",["Net Payment Limit","Non-Performing Loan","New Profit Liability"],1,"NPL means Non-Performing Loan."],
+["What does the gross NPL ratio generally compare?",["Gross NPL with gross loan portfolio","Net income with total assets","Share price with earnings"],0,"It compares gross non-performing loans with the gross loan portfolio."],
+["What does the NPL coverage ratio indicate?",["Number of bank branches","Extent of eligible provisions relative to NPLs","Total number of shareholders"],1,"It indicates the extent to which eligible provisions or allowances cover NPLs."],
+["What does investor confidence refer to?",["Trust in a company’s condition and prospects","The number of loans in a bank","The age of a company only"],0,"Investor confidence refers to trust in a company and its future prospects."],
+["What does the P/E ratio compare?",["Market price per share and earnings per share","Total liabilities and total assets","NPLs and total deposits"],0,"P/E generally compares market price per share with earnings per share."],
+["What does the P/B ratio compare?",["Interest expense and interest income","Market price per share and book value per share","Cash and cash equivalents"],1,"P/B compares market price per share with book value per share."],
+["What does ROE help assess?",["Profitability relative to equity","The number of branches","The age of a bank"],0,"ROE relates net income to shareholders’ equity."],
+["What does CAR focus on?",["Capital relative to risk-weighted assets","Share price relative to earnings","Number of deposit accounts"],0,"CAR is a regulatory measure of capital relative to risk-weighted assets."],
+["Does a bank’s age alone prove that it is financially strong?",["Yes, always","No, age is only one piece of context","Yes, if it is more than ten years old"],1,"Bank age provides historical context, but does not independently prove financial strength."]
+];
+let completed=new Set(),current=0,q=0,score=0,answered=false;
+function $(id){return document.getElementById(id)}
+function updateProgress(){$("progressText").textContent=`${completed.size} / 8 modules completed`;$("progressBar").style.width=(completed.size/8*100)+"%"}
+function renderModules(){$("moduleList").innerHTML=modules.map((m,i)=>`<button class="tile" style="margin:7px 0" onclick="openModule(${i})"><div class="module-head"><span class="icon">${m.icon}</span><span style="flex:1"><b>${i+1}. ${m.title}</b><br><span class="small muted">${m.desc} · ${m.parts.length} topics</span></span><b>${completed.has(i)?"✓":"→"}</b></div></button>`).join("")}
+function openModule(i){current=i;const m=modules[i];$("detailBody").innerHTML=`<div class="module-head"><span class="icon">${m.icon}</span><div><span class="pill">MODULE ${i+1} OF 8</span><h2 style="margin-top:7px">${m.title}</h2><span class="small muted">${m.desc}</span></div></div>`+m.parts.map((p,j)=>`<div class="lessonpart"><h3>${j+1}. ${p[0]}</h3><p class="muted">${p[1]}</p></div>`).join("");$("completeBtn").textContent=completed.has(i)?"✓ Module completed":"Mark module as completed ✓";showPage("detail")}
+function markComplete(){completed.add(current);updateProgress();renderModules();$("completeBtn").textContent="✓ Module completed"}
+function nextModule(){if(current<7)openModule(current+1);else showPage("lessons")}
+function showPage(p){
+ const pages=["home","lessons","detail","quiz","formulas","glossary"];
+ pages.forEach(x=>{
+  const el=$(x);
+  el.classList.toggle("hidden",x!==p);
+  if(x===p){el.classList.remove("page-enter");void el.offsetWidth;el.classList.add("page-enter");}
+ });
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+ if(p==="lessons")renderModules();
+ if(p==="glossary")renderGlossary($("glossSearch").value);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderGlossary(value=""){let q=value.toLowerCase().trim(),items=glossary.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q));$("terms").innerHTML=items.length?items.map(x=>`<div class="card" style="margin:8px 0"><b>${x[0]}</b><p class="small muted">${x[1]}</p></div>`).join(""):"<p class='muted'>No matching terms found.</p>"}
+function renderQuestion(){answered=false;let x=questions[q];$("qCount").textContent=`Question ${q+1} of ${questions.length}`;$("qBar").style.width=((q+1)/questions.length*100)+"%";$("question").textContent=x[0];$("answers").innerHTML=x[1].map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("");$("explanation").textContent="";$("nextQ").disabled=true;$("nextQ").textContent=q===questions.length-1?"View result":"Next question"}
+function chooseAnswer(i){if(answered)return;answered=true;let x=questions[q],correct=i===x[2];if(correct)score++;document.querySelectorAll("#answers .answer").forEach((b,j)=>{b.disabled=true;if(j===x[2])b.classList.add("correct");if(j===i&&!correct)b.classList.add("wrong")});$("explanation").textContent=(correct?"Correct! ":"Not quite. ")+x[3];$("nextQ").disabled=false}
+function nextQuestion(){if(!answered)return;if(q<questions.length-1){q++;renderQuestion()}else{$("question").textContent=`Your score: ${score} out of ${questions.length}`;$("answers").innerHTML="<p class='muted'>You have completed the quiz. Review the modules and try again to practice.</p>";$("explanation").textContent=score>=8?"Excellent work! You have a good grasp of these introductory concepts.":"Good effort! Revisit the lessons to strengthen your understanding.";$("nextQ").disabled=true;$("nextQ").textContent="Quiz completed"}}
+function resetQuiz(){q=0;score=0;renderQuestion()}
+function calculate(){let n=Number($("npl").value),l=Number($("loan").value);if(!Number.isFinite(n)||!Number.isFinite(l)||n<0||l<=0||n>l){$("calcResult").textContent="Please enter valid amounts. The sample NPL amount must not exceed the loan portfolio.";return}$("calcResult").innerHTML=`<b style="font-size:28px;color:#21847d">${(n/l*100).toFixed(2)}%</b><br><span class="small muted">Illustrative gross NPL ratio<br>Calculation: ${n.toLocaleString()} ÷ ${l.toLocaleString()} × 100</span>`}
+$("featured").innerHTML=modules.slice(0,4).map((m,i)=>`<button class="tile" onclick="openModule(${i})"><span class="icon">${m.icon}</span><h3>${m.title}</h3><span class="small muted">${m.desc}</span></button>`).join("");
+renderModules();renderQuestion();renderGlossary();updateProgress();
+
+const formulas=[
+['P/E','Price-to-Earnings Ratio','Stock price per share ÷ Earnings per share',['Stock price per share (₱)','Earnings per share (₱)'],[14.929,3.12],v=>v[0]/v[1],'×'],
+['P/B','Price-to-Book Ratio','(Price per share × Total number of shares) ÷ Total common equity',['Price per share (₱)','Total number of shares','Total common equity (₱)'],[20,1000000,10000000],v=>v[0]*v[1]/v[2],'×'],
+['Market Cap','Market Capitalization','Price per share × Total number of shares',['Price per share (₱)','Total number of shares'],[20,1000000],v=>v[0]*v[1],'₱'],
+['Gross NPL','Gross NPL Ratio','(Gross NPL ÷ Total loan portfolio) × 100',['Gross NPL (₱)','Total loan portfolio (₱)'],[5000000,100000000],v=>v[0]/v[1]*100,'%'],
+['Net NPL','Net NPL Ratio','[(Gross NPL − Specific allowance for credit losses) ÷ Total gross loan portfolio] × 100',['Gross NPL (₱)','Specific allowance for credit losses (₱)','Total gross loan portfolio (₱)'],[5000000,2000000,100000000],v=>(v[0]-v[1])/v[2]*100,'%'],
+['Coverage','NPL Coverage Ratio','(Allowance for credit losses ÷ Gross NPL) × 100',['Allowance for credit losses (₱)','Gross NPL (₱)'],[2000000,5000000],v=>v[0]/v[1]*100,'%'],
+['ROE','Return on Equity','(Net income ÷ Total equity) × 100',['Net income (₱)','Total equity (₱)'],[1518601211,19871011037],v=>v[0]/v[1]*100,'%'],
+['CAR','Capital Adequacy Ratio','[(Tier 1 capital + Tier 2 capital) ÷ Risk-weighted assets] × 100',['Tier 1 capital (₱)','Tier 2 capital (₱)','Risk-weighted assets (₱)'],[12000000,3000000,100000000],v=>(v[0]+v[1])/v[2]*100,'%'],
+['Leverage','Leverage Ratio','Total debt ÷ Total equity',['Total debt (₱)','Total equity (₱)'],[500000,10000000],v=>v[0]/v[1],'×'],
+['Bank Age','Bank Age','Research year − Bank establishment year',['Research year','Bank establishment year'],[2024,1997],v=>v[0]-v[1],' years']];
+let selectedFormula=0;const savedInputs={};
+function selectFormula(i){if($('formulaInputs').children.length)savedInputs[selectedFormula]=readInputs();selectedFormula=i;const f=formulas[i];$('formulaChoices').innerHTML=formulas.map((x,j)=>`<button type="button" class="formula-choice" aria-pressed="${i===j}" onclick="selectFormula(${j})">${x[0]}<span>${x[1]}</span></button>`).join('');$('formulaBody').innerHTML=`<h3>${f[1]}</h3><div class="formula-display"><b>${f[2]}</b></div>`;$('formulaInputs').innerHTML=f[3].map((x,j)=>`<label for="fi${j}">${x}</label><input id="fi${j}" type="text" inputmode="decimal" placeholder="Enter value" value="${(savedInputs[i] && savedInputs[i][j]) || ''}">`).join('');$('formulaResult').textContent='Enter values and press Calculate to see your answer.';}
+function readInputs(){return [...$('formulaInputs').querySelectorAll('input')].map(x=>x.value)}
+function clearFormula(){ $('formulaInputs').querySelectorAll('input').forEach(x=>x.value='');$('formulaResult').textContent='Enter values and press Calculate to see your answer.';}
+function loadExample(){formulas[selectedFormula][4].forEach((v,j)=>$('fi'+j).value=v);computeFormula();}
+function computeFormulaCore(){const f=formulas[selectedFormula],raw=readInputs(),v=raw.map(x=>Number(x.replace(/[,₱\s]/g,''))),i=selectedFormula,r=$('formulaResult');let error='';if(raw.some(x=>x.trim()==='')||v.some(x=>!Number.isFinite(x)))error='Enter all required values.';else if(i===9&&(!v.every(Number.isInteger)||v[1]<1||v[0]<v[1]))error='Enter valid whole years. Research year must not precede establishment.';else if(![2,9].includes(i)&&v[v.length-1]===0)error='The denominator cannot be zero.';else if(v.some((x,j)=>x<0&&!((i===0&&j===1)||(i===6&&j===0)||([1,6,8].includes(i)&&j===v.length-1))))error='Enter nonnegative amounts for these fields.';else if([3,4].includes(i)&&v[0]>v[v.length-1])error='Gross NPL cannot exceed the loan portfolio.';if(error){r.textContent=error;return;}const result=f[5](v);if(!Number.isFinite(result)){r.textContent='Result is outside the supported range.';return;}const fmt=n=>(n===undefined?0:n).toLocaleString('en-PH',{maximumFractionDigits:8});let steps=[`${fmt(v[0])} ÷ ${fmt(v[1])}`,`(${fmt(v[0])} × ${fmt(v[1])}) ÷ ${fmt(v[2])}`,`${fmt(v[0])} × ${fmt(v[1])}`,`${fmt(v[0])} ÷ ${fmt(v[1])} × 100`,`(${fmt(v[0])} − ${fmt(v[1])}) ÷ ${fmt(v[2])} × 100`,`${fmt(v[0])} ÷ ${fmt(v[1])} × 100`,`${fmt(v[0])} ÷ ${fmt(v[1])} × 100`,`(${fmt(v[0])} + ${fmt(v[1])}) ÷ ${fmt(v[2])} × 100`,`${fmt(v[0])} ÷ ${fmt(v[1])}`,`${fmt(v[0])} − ${fmt(v[1])}`];r.innerHTML=`<span class="small">Calculated result</span><strong>${f[6]==='₱'?'₱':''}${result.toLocaleString('en-PH',{maximumFractionDigits:i===2?2:i===9?0:5})}${f[6]==='₱'?'':f[6]}</strong><div>${steps[i]}</div>${f[6]==='%'?`<div class="small muted">Decimal ratio: ${fmt(result/100)}</div>`:''}${i===1?`<div class="small muted">Market capitalization: ₱${fmt(v[0]*v[1])}</div>`:''}`;}
+function computeFormula(){const r=$('formulaResult');try{computeFormulaCore()}catch(e){r.textContent='Unable to calculate. Please check your entries.';console.error(e)}if(r.scrollIntoView)r.scrollIntoView({block:'center',behavior:'auto'});}
+$('calcForm').addEventListener('submit',e=>{e.preventDefault();computeFormula()});$('formulaInputs').addEventListener('input',()=>{computeFormulaCore()});selectFormula(0);
+</script>
+</body></html>
